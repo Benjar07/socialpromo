@@ -1,0 +1,1 @@
+window.socialPromo_contexto = `Crea una imagen publicitaria de alta calidad, estilo moderno y minimalista, optimizada para redes sociales (Instagram/Facebook). La iluminación debe ser profesional y los colores deben ser llamativos pero elegantes. No incluyas texto deformado, enfócate en la estética visual y la composición.`;

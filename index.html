@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialPromo - Generador de Promos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="marca.js"></script>
+    <script src="campos.js"></script>
+    <script src="contexto.js"></script>
+    <script src="app.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.321.0/font/lucide.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .glass { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
+        .toast {
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(-50%, 20px);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        .toast.show { 
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, 0); 
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-md w-full glass rounded-3xl shadow-2xl p-8 border border-white">
+        <header class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-indigo-600 rounded-2xl mb-4 shadow-lg shadow-indigo-200">
+                <i class="fa-solid fa-wand-magic-sparkles text-white text-3xl"></i>
+            </div>
+            <h1 id="brandName" class="text-3xl font-bold text-slate-800">SocialPromo</h1>
+            <p id="brandTagline" class="text-slate-500 mt-2">Crea prompts publicitarios al instante</p>
+        </header>
+
+        <form id="promoForm" class="space-y-6">
+            <div id="dynamicFields" class="space-y-4">
+                <!-- Los campos se cargarán aquí -->
+                <div class="flex justify-center py-4">
+                    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-xl transition duration-300 transform hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 shadow-xl shadow-indigo-100">
+                <i class="lucide-copy text-lg"></i>
+                Generar y Copiar Prompt
+            </button>
+            
+
+        </form>
+
+        <div id="previewArea" class="mt-8 hidden">
+            <label class="text-xs font-bold text-slate-400 uppercase tracking-wider">Vista previa del prompt</label>
+            <div id="promptPreview" class="mt-2 p-4 bg-slate-50 rounded-lg text-sm text-slate-600 border border-slate-100 italic">
+                <!-- El prompt generado aparecerá aquí -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast fixed bottom-8 left-1/2 bg-slate-900 text-white px-6 py-3 rounded-full shadow-2xl flex items-center gap-3 z-50 pointer-events-none">
+        <i class="fa-solid fa-circle-check text-green-400"></i>
+        <span class="font-medium text-sm">¡Prompt copiado al portapapeles!</span>
+    </div>
+
+    <audio id="successSound" src="success.mp3"></audio>
+</body>
+</html>

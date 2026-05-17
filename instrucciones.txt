@@ -1,0 +1,17 @@
+
+
+- Si quieren cambiar la marca, cambien marca.js.
+- Si quieren agregar mas campos, editen "campos.js" y antes de  `;  apreten ENTER y pongan el texto del campo. 
+  Va un campo por linea y cierra con `;
+
+Ejemplo:
+
+window.socialPromo_campos = `Producto o Servicio
+Oferta o Descuento
+Algo Mas`;
+
+
+- Si quieren cambiar el contexto fijo que le dan a la app (se mantiene siempre fijo en cada ejecución),
+editen contexto.js.
+
+Cuando terminen, guarden cambios y si abrieron index.html presionen F5 para actualizar la página.
